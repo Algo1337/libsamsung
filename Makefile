@@ -3,13 +3,8 @@
 all: compile
 
 dependency:
-	sudo apt install \
-		build-essential \
-		libgl1-mesa-dev \
-		libglu1-mesa-dev \
-		mesa-common-dev \
-		libglfw3-dev \
-		libglew-dev > /dev/null
+	sudo apt install python3 python3-pip -y
+	pip3 install samsungtvws
 
 	echo -n "\033[32m[ + ] Checking for FSL.....!\033[39m\n"
 	ls /usr/lib/libfsl.a > /dev/null && echo -n "\033[32m[ + ] FSL Already Installed\033[39m\n" || \

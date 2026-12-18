@@ -12,7 +12,6 @@ int main(int argc, char **argv)
     }
 
     samsung_tv tv;
-
     if(samsung_tv_init(&tv, "/home/algo/tv-token.txt", argv[1]) != 0)
         return 1;
 
