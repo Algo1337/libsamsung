@@ -1,4 +1,4 @@
-// gcc t.c samsung.o -lfsl $(python3-config --cflags --embed --ldflags)
+// gcc t.c lib/samsung.o -lfsl $(python3-config --cflags --embed --ldflags)
 #include "samsung.h"
 
 #include <stdio.h>
@@ -12,6 +12,7 @@ int main(int argc, char **argv)
     }
 
     samsung_tv tv;
+
     if(samsung_tv_init(&tv, "/home/algo/tv-token.txt", argv[1]) != 0)
         return 1;
 

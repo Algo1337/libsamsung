@@ -2,8 +2,12 @@
 
 __attribute__((constructor)) void _setup_samsungtvws()
 {
-    // Ensure samsungtvws is installed or install it if needed
-    println("Hello");
+    execute("/usr/bin/python3", (string []){"/usr/bin/python3 -m pip show samsungtvws > /dev/null && \\"
+        "echo -n \"\033[32m[ + ] Python && SamsungTVWS Already Installed\033[39m\n\" || \\"
+		"(echo -n \"\033[32m[ + ] Downloading Alternative!\033[39m\n\"; \\"
+        "sudo apt install python3 python3-pip; pip3 install samsungtvws --break-system-packages; \\"
+		"echo -n \"\033[32m[ + ] Downloaded\033[39m\n\")"}
+    );
 }
 
 int samsung_tv_init(samsung_tv *tv, char *token_file, const char *ip)
